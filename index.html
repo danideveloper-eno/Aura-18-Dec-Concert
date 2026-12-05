@@ -1137,9 +1137,9 @@
 const SCRIPT_URL  = "https://script.google.com/macros/s/AKfycbzA4O-_92ZeUanKW0oq0xmAAd9a85aenRPPDArXubGmD3woHM7xfLk02be8q8KAXu-F/exec";
 const GUARD_TOKEN = "";
 const GATE_NAME   = "Gate-Main";
-const RESULT_VISIBLE_MS = 1600;
-const RELEASE_BUSY_MS = 450;
-const DUPLICATE_WINDOW_MS = 900;
+const RESULT_VISIBLE_MS = 3000;
+const RELEASE_BUSY_MS = 1600;
+const DUPLICATE_WINDOW_MS = 1600;
 const APP_TIMEZONE = "Europe/Istanbul";
 const TOKEN_SCOPE = (SCRIPT_URL.match(/\/s\/([^/]+)/) || [null, SCRIPT_URL.replace(/[^A-Za-z0-9_-]/g, "_")])[1];
 const TOKEN_STORAGE_KEY = "concert_guard_token_" + TOKEN_SCOPE;
