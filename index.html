@@ -4,7 +4,7 @@
 <meta charset="UTF-8">
 <meta name="viewport" content="width=device-width, initial-scale=1, maximum-scale=1, user-scalable=no">
 <meta name="theme-color" content="#080607">
-<title>Aura Event 18 DEC</title>
+<title>Ticket Scanner — Aura 18-DEC Concert</title>
 <script src="https://cdn.jsdelivr.net/npm/html5-qrcode@2.3.8/html5-qrcode.min.js"></script>
 <style>
   :root{
@@ -712,6 +712,9 @@
     word-break:break-word;
   }
 
+  .detail-card.notes-card{grid-column:1 / -1}
+  .detail-value.notes-value{white-space:pre-wrap;overflow-wrap:anywhere}
+
   .detail-value.mono{
     font-family:Arial, Helvetica, sans-serif;
     letter-spacing:.03em;
@@ -967,11 +970,11 @@
     <div class="topbar">
       <div class="title-wrap">
         <div class="eyebrow">
-          <span>Aura 18 DEC Scanner</span>
+          <span>Aura 18-DEC Concert</span>
           <span class="yalda-badge"><span class="pomegranate" aria-hidden="true"></span>YALDA EDITION</span>
         </div>
         <h1>Entry Scanner</h1>
-        <p class="subtitle"></p>
+        <p class="subtitle">.</p>
       </div>
       <div class="stack">
         <div class="net-pill"><span id="net" class="dot"></span><span id="netText">Online</span></div>
@@ -1104,7 +1107,7 @@
         <div class="section-head">
           <div>
             <div class="section-title">Recent Activity</div>
-            <div class="section-sub"></div>
+            <div class="section-sub">Latest scans during this session. Tap any item to open full details.</div>
           </div>
         </div>
         <div class="section-body">
@@ -1116,7 +1119,7 @@
     </div>
   </div>
 
-  <div class="footer-note">Designed By DID</div>
+  <div class="footer-note">Made By DID.</div>
 </div>
 
 <div id="activityModal" class="modal hide">
@@ -1136,10 +1139,10 @@
 <script>
 const SCRIPT_URL  = "https://script.google.com/macros/s/AKfycbzA4O-_92ZeUanKW0oq0xmAAd9a85aenRPPDArXubGmD3woHM7xfLk02be8q8KAXu-F/exec";
 const GUARD_TOKEN = "";
-const GATE_NAME   = "Gate-Main";
+const GATE_NAME   = "Gate-Main-1";
 const RESULT_VISIBLE_MS = 3000;
-const RELEASE_BUSY_MS = 1600;
-const DUPLICATE_WINDOW_MS = 1600;
+const RELEASE_BUSY_MS = 450;
+const DUPLICATE_WINDOW_MS = 900;
 const APP_TIMEZONE = "Europe/Istanbul";
 const TOKEN_SCOPE = (SCRIPT_URL.match(/\/s\/([^/]+)/) || [null, SCRIPT_URL.replace(/[^A-Za-z0-9_-]/g, "_")])[1];
 const TOKEN_STORAGE_KEY = "concert_guard_token_" + TOKEN_SCOPE;
@@ -1350,7 +1353,7 @@ async function start(){
     await requestWakeLock();
   }catch(e){
     setStatusChip("Idle");
-    setError("Camera could not start:\n" + e + "\n\nMake sure camera access is allowed in the browser and the page is opened over HTTPS.");
+    setError("Camera could not start:\n" + e + "\n\nMake sure camera access is allowed in the browser.");
   }
 }
 
@@ -1566,7 +1569,7 @@ function render(res, code){
       setStatusChip("Unauthorized");
       setLastResult("Unauthorized");
       show("invalid", "🔒 Unauthorized", res.reason === "token_not_configured"
-        ? "Guard token is not configured in this concert's Apps Script project."
+        ? "Guard token is not configured in this concert's project."
         : "Guard token is incorrect.");
       addLog(buildActivityEntry({
         id: '',
@@ -1685,6 +1688,10 @@ function detailCard(label, value, mono){
   return `<div class="detail-card"><div class="detail-label">${esc(label)}</div><div class="detail-value${mono ? ' mono' : ''}">${esc(value || '—')}</div></div>`;
 }
 
+function notesCard(value){
+  return `<div class="detail-card notes-card"><div class="detail-label">Notes</div><div class="detail-value notes-value">${esc(value || '—')}</div></div>`;
+}
+
 function renderActivityDetails(data, entry, errorText){
   const title = (data && data.fullName) || entry.name || data.id || entry.id || entry.code || 'Ticket Details';
   const subtitle = [entry.scanTime, entry.gate ? ('Gate ' + entry.gate) : '', entry.scanStatus].filter(Boolean).join(' · ');
@@ -1711,6 +1718,7 @@ function renderActivityDetails(data, entry, errorText){
   cards.push(detailCard('Source', entry.source || ''));
   cards.push(detailCard('Gate', entry.gate || ''));
   cards.push(detailCard('Scan Time', entry.scanTime || ''));
+  cards.push(notesCard(data && data.notes));
   if (errorText) cards.push(detailCard('Info', errorText));
   $("activityModalGrid").innerHTML = cards.join('');
 }
